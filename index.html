@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e1510" />
+  <meta name="theme-color" content="#0e0e10" />
   <title>Kenangan 2026 &amp; Selamat Tahun Baru 2027</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,43 +15,46 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Motion Graphic Ambient Overlays: Grain, Golden Light Leak, Transition Flash & Progress Bar -->
+  <!-- Background Global Tetap untuk Seluruh Slide (tanpa kedip saat pindah slide) -->
+  <div class="global-bg" aria-hidden="true"></div>
+  <div class="global-bg-overlay" aria-hidden="true"></div>
+
+  <!-- Kanvas Ambient Global Belakang: Partikel Mutiara/Krem & Kelopak Bunga Melayang -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Motion Graphic Ambient Overlays -->
   <div class="mg-grain" aria-hidden="true"></div>
   <div class="mg-leak-ambient" aria-hidden="true"></div>
+  <div class="mg-shimmer" aria-hidden="true"></div>
   <div id="sceneFlash" class="mg-flash" aria-hidden="true"></div>
   <div id="slideProgress" class="mg-progress" aria-hidden="true"><span></span></div>
 
-  <!-- Kanvas Global: Partikel Cahaya, Hati & Kembang Api -->
+  <!-- Kanvas Global Depan: Kembang Api, Hati, Bintang & Kelopak Interaktif -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <!-- Navigasi Indikator Slide Atas (muncul setelah passcode terbuka) -->
   <header id="deckHeader" class="deck-header" aria-label="Indikator slide" hidden>
     <span class="mono-label">2026 &bull; 2027</span>
     <div id="slideDots" class="slide-dots" role="tablist" aria-label="Pilih slide"></div>
-    <span id="slideCounter" class="mono-label">01 / 04</span>
+    <span id="slideCounter" class="mono-label">01 / 07</span>
   </header>
 
   <main class="deck">
     <!-- =========================================================
-         SLIDE 1: PASSCODE / LOCK SCREEN (acu 1000663505.png)
+         GERBANG PASSCODE (acu 1000663505.png)
          ========================================================= -->
     <section id="slidePasscode" class="slide slide-passcode is-active" aria-label="Passcode">
-      <div class="lock-bg" aria-hidden="true"></div>
+      <div class="lock-tint" aria-hidden="true"></div>
       <div class="lock-sprockets top" aria-hidden="true"></div>
       <div class="lock-sprockets bottom" aria-hidden="true"></div>
 
-      <!-- Properti Sinema (crop transparan dari 1000663504.png) -->
       <img src="assets/cinema/projector.png" alt="" class="cin-prop cin-projector" data-depth="18" aria-hidden="true" />
       <img src="assets/cinema/reel.png" alt="" class="cin-prop cin-reel" data-depth="-16" aria-hidden="true" />
-
-      <!-- Pita Film 3D Melengkung (1000663502.png) & Kilau Flare (1000663503.png) -->
       <img src="assets/cinema/film-curve.png" alt="" class="cin-prop cin-film-curve" data-depth="10" aria-hidden="true" />
       <img src="assets/cinema/sparkles.png" alt="" class="cin-prop cin-sparkles" data-depth="22" aria-hidden="true" />
 
-      <!-- Wrapper Kotak Passcode + Clapperboard mengintip di kanan -->
       <div class="lock-center-wrap" data-depth="-6">
         <img src="assets/cinema/clapperboard.png" alt="" class="cin-prop cin-clapper" data-depth="-20" aria-hidden="true" />
-
         <div class="lock-box">
           <p class="lock-eyebrow">LETTER EDITION &bull; 2026</p>
           <h1 class="lock-title">Ada surat untukmu</h1>
@@ -64,6 +67,7 @@
                 class="lock-input"
                 type="password"
                 inputmode="numeric"
+                pattern="[0-9]*"
                 maxlength="4"
                 aria-label="Masukkan 4 digit passcode"
                 autocomplete="off"
@@ -72,7 +76,6 @@
                 <span></span><span></span><span></span><span></span>
               </div>
             </div>
-
             <button class="lock-btn" type="submit">BUKA SURAT</button>
           </form>
 
@@ -84,9 +87,9 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 2: OPENING OMBAK BUNGA (dari 1000663501.png)
+         SLIDE 1: OPENING OMBAK BUNGA (dari 1000663501.png)
          ========================================================= -->
-    <section id="slideOpening" class="slide slide-opening" data-index="0" aria-label="Opening Ombak Bunga">
+    <section id="slideOpening" class="slide slide-opening" aria-label="Opening Ombak Bunga">
       <div class="opening-head">
         <p class="mono-label">2026 &rarr; 2027</p>
         <h2 class="opening-title">
@@ -100,30 +103,25 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 3: COVER "DATE DUMP" (acu 1000663408 + 1000663506)
+         SLIDE 2: COVER "DATE DUMP" (Langkah Berdua + Canva)
          ========================================================= -->
-    <section id="slideDateDump" class="slide slide-datedump" data-index="1" aria-label="Cover Date Dump">
-      <!-- Stiker doodle aksen sudut (crop dari 1000663506.png) -->
+    <section id="slideDateDump" class="slide slide-datedump" aria-label="Cover Date Dump">
       <img src="assets/stickers/pita-hitam.png" alt="" class="doodle-accent da-bow-tl" aria-hidden="true" />
       <img src="assets/stickers/kilau-doodle.png" alt="" class="doodle-accent da-spark-tr" aria-hidden="true" />
+      <img src="assets/stickers/hati-doodle.png" alt="" class="doodle-accent da-heart-bl" aria-hidden="true" />
       <img src="assets/stickers/bintang-doodle.png" alt="" class="doodle-accent da-star-br" aria-hidden="true" />
 
-      <div class="datedump-layout">
+      <div class="slide-scroll-inner datedump-layout">
         <div id="dateDumpScene" class="date-dump-stage" aria-label="Kolase Date Dump 2026">
-          <!-- z-index: 1 — Foto asli polos (Langkah Berdua) -->
           <img src="assets/photos/sepatu-rel-kereta.png" alt="Langkah berdua di dekat rel kereta" class="dd-layer dd-photo" />
-          <!-- z-index: 2 — Vignette film vintage -->
           <div class="dd-layer dd-vignette" aria-hidden="true"></div>
-          <!-- z-index: 3 — Film strip atas & bawah (1000663410.png) -->
           <img src="assets/date/film-strip-top.png" alt="" class="dd-layer dd-film-top" aria-hidden="true" />
           <img src="assets/date/film-strip-bottom.png" alt="" class="dd-layer dd-film-bottom" aria-hidden="true" />
-          <!-- z-index: 4 — Stiker crop (1000663410 & 1000663411 & 1000663506) -->
           <img src="assets/date/hati.png" alt="" class="dd-layer dd-hati" aria-hidden="true" />
           <img src="assets/date/bintang-1.png" alt="" class="dd-layer dd-bintang-1" aria-hidden="true" />
           <img src="assets/date/bintang-2.png" alt="" class="dd-layer dd-bintang-2" aria-hidden="true" />
           <img src="assets/date/lampu-kolase.png" alt="" class="dd-layer dd-lampu" aria-hidden="true" />
           <img src="assets/date/kamera-tripod.png" alt="" class="dd-layer dd-kamera" aria-hidden="true" />
-          <!-- z-index: 5 — Teks "cus i can Date dump" (mix-blend-mode: screen) -->
           <img src="assets/date/date-dump-text.jpg" alt="cus i can Date dump" class="dd-layer dd-title-text" />
         </div>
 
@@ -131,30 +129,92 @@
           <p class="mono-label">ARCHIVE &bull; 2026</p>
           <h2 class="serif-heading">Date Dump</h2>
           <p class="copy-muted">
-            Malam hangat, lampu kota, tawa kecil, dan satu frame sederhana yang selalu bikin kangen.
+            Langkah berdua, lampu kota, tawa kecil, dan setiap frame sederhana yang selalu bikin kangen.
           </p>
-          <div class="mini-timer" role="timer" aria-label="Durasi bersama">
-            <span id="timerLabel" class="mono-label">PERJALANAN KITA</span>
-            <p id="timerValue" class="timer-inline">00H : 00J : 00M : 00D</p>
-          </div>
+          <img src="assets/we-love-you.png" alt="I love you" class="dd-iloveyou" />
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SLIDE 4: ROLL FILM KENANGAN 2026 (termasuk 1000663500.png)
+         SLIDE 3: LOVE TIMER (BERDIRI SENDIRI)
          ========================================================= -->
-    <section id="slideFilmRoll" class="slide slide-filmroll" data-index="2" aria-label="Roll Film Kenangan 2026">
+    <section id="slideTimer" class="slide slide-timer" aria-label="Love Timer">
+      <img src="assets/stickers/hati-doodle.png" alt="" class="doodle-accent da-heart-tl" aria-hidden="true" />
+      <img src="assets/stickers/kilau-doodle.png" alt="" class="doodle-accent da-spark-tr" aria-hidden="true" />
+
+      <div class="slide-scroll-inner timer-stage">
+        <p class="mono-label">COUNTING EVERY SECOND</p>
+        <h2 class="serif-heading">Love Timer Kita</h2>
+        <p id="timerLabel" class="copy-muted">Setiap detik sejak awal perjalanan kita di 2026.</p>
+
+        <div class="timer-card-big" role="timer" aria-label="Durasi bersama">
+          <span class="timer-star ts-tl" aria-hidden="true">&#10022;</span>
+          <span class="timer-star ts-br" aria-hidden="true">&#10022;</span>
+          <div class="t-box">
+            <span id="tDays" class="t-num">00</span>
+            <span class="t-unit">Hari</span>
+          </div>
+          <span class="t-sep" aria-hidden="true">:</span>
+          <div class="t-box">
+            <span id="tHours" class="t-num">00</span>
+            <span class="t-unit">Jam</span>
+          </div>
+          <span class="t-sep" aria-hidden="true">:</span>
+          <div class="t-box">
+            <span id="tMinutes" class="t-num">00</span>
+            <span class="t-unit">Menit</span>
+          </div>
+          <span class="t-sep" aria-hidden="true">:</span>
+          <div class="t-box">
+            <span id="tSeconds" class="t-num">00</span>
+            <span class="t-unit">Detik</span>
+          </div>
+        </div>
+
+        <p id="timerSinceNote" class="mono-hint">Sejak 11 Agustus 2026</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: PERJALANAN KITA (BERDIRI SENDIRI)
+         ========================================================= -->
+    <section id="slidePerjalanan" class="slide slide-perjalanan" aria-label="Perjalanan Kita">
+      <div class="slide-scroll-inner perjalanan-wrap">
+        <div class="perjalanan-head">
+          <p class="mono-label">CHAPTERS &bull; 2026</p>
+          <h2 class="serif-heading">Perjalanan Kita</h2>
+        </div>
+
+        <div class="perjalanan-grid">
+          <div id="timelineList" class="perjalanan-timeline"></div>
+          <figure class="perjalanan-collage-card">
+            <span class="pj-ring" aria-hidden="true"></span>
+            <span class="pj-petal p1" aria-hidden="true"></span>
+            <span class="pj-petal p2" aria-hidden="true"></span>
+            <div class="pj-img-wrap">
+              <img src="assets/perjalanan-kita.jpg" alt="Kolase Kisah Kita" class="pj-kenburns" />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: ROLL FILM 35MM (BERDIRI SENDIRI)
+         ========================================================= -->
+    <section id="slideFilmRoll" class="slide slide-filmroll" aria-label="Roll Film Kenangan 2026">
       <img src="assets/stickers/hati-doodle.png" alt="" class="doodle-accent da-heart-tl" aria-hidden="true" />
 
       <div class="filmroll-wrap">
         <div class="filmroll-header">
           <p class="mono-label">35MM VINTAGE ROLL &bull; 2026</p>
           <h2 class="serif-heading">Roll Film Kenangan Kita</h2>
-          <p class="copy-muted">Geser manual atau sentuh untuk jeda &bull; Klik foto untuk melihat ukuran penuh.</p>
+          <p class="copy-muted">Geser manual atau sentuh untuk jeda &bull; Klik foto untuk layar penuh.</p>
         </div>
 
         <div class="film-strip-shell" data-no-swipe="true">
+          <div class="film-dust-flash" aria-hidden="true"></div>
           <div class="film-sprockets" aria-hidden="true"></div>
           <div id="filmViewport" class="film-viewport" tabindex="0" aria-label="Pita roll film 35mm">
             <div id="filmTrack" class="film-track"></div>
@@ -170,13 +230,69 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 5: SURAT PENUTUP TAHUN BARU 2027 (pita hitam & kilau)
+         SLIDE 6: FAVORIT MUSIK (BERDIRI SENDIRI — Vinyl Berputar)
          ========================================================= -->
-    <section id="slideLetter" class="slide slide-letter" data-index="3" aria-label="Surat Tahun Baru 2027">
+    <section id="slideMusic" class="slide slide-music" aria-label="Favorit Musik">
+      <img src="assets/new/music-stars.png" alt="" class="music-stars-bg" aria-hidden="true" />
+
+      <div class="slide-scroll-inner music-page-wrap">
+        <div class="music-title-badge">
+          <img src="assets/new/music-title.png" alt="Favorit Music Playlist" class="music-title-img" />
+        </div>
+
+        <div class="music-page-grid">
+          <!-- Piringan Hitam Bulat Sempurna -->
+          <div class="vinyl-col">
+            <div class="vinyl-stage">
+              <div id="vinylNotes" class="vinyl-notes" aria-hidden="true"></div>
+              <div class="vinyl-disc-wrap" id="vinylWrap">
+                <img src="assets/new/vinyl-clean.png" alt="Piringan hitam musik" class="vinyl-disc" />
+                <div class="vinyl-center-label">
+                  <strong id="vinylSongTitle">Kota Ini Tak Sama Tanpamu</strong>
+                  <span id="vinylSongArtist">Lagu Pembuka Kita</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equalizer Gelombang Suara -->
+            <div id="vinylEq" class="vinyl-eq" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="vinyl-controls" data-no-swipe="true">
+              <div class="vinyl-prog-row">
+                <span id="vmCurTime" class="vm-time">0:00</span>
+                <input id="vmSeek" class="vm-seek" type="range" min="0" max="100" value="0" aria-label="Posisi lagu" />
+                <span id="vmDurTime" class="vm-time">0:00</span>
+              </div>
+              <div class="vinyl-btn-row">
+                <button id="vmPrevBtn" class="vm-btn" type="button" aria-label="Lagu sebelumnya">&#9198;</button>
+                <button id="vmPlayBtn" class="vm-play-btn" type="button" aria-label="Putar atau jeda lagu">&#9654;</button>
+                <button id="vmNextBtn" class="vm-btn" type="button" aria-label="Lagu berikutnya">&#9197;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Songs Receipt List -->
+          <div class="receipt-col" data-no-swipe="true">
+            <div class="receipt-card">
+              <h3 class="receipt-heading">Songs Receipt</h3>
+              <div id="musicReceiptList" class="receipt-list"></div>
+              <p class="receipt-foot">Soundtrack Kenangan 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: SURAT PENUTUP TAHUN BARU 2027 (BERDIRI SENDIRI)
+         ========================================================= -->
+    <section id="slideLetter" class="slide slide-letter" aria-label="Surat Tahun Baru 2027">
       <img src="assets/stickers/pita-hitam.png" alt="" class="doodle-accent da-bow-letter" aria-hidden="true" />
       <img src="assets/stickers/kilau-doodle.png" alt="" class="doodle-accent da-spark-letter" aria-hidden="true" />
 
-      <div class="letter-stage">
+      <div class="slide-scroll-inner letter-stage">
         <p class="mono-label">31 DESEMBER 2026</p>
         <h2 class="serif-heading">Surat Penutup Tahun</h2>
 
@@ -192,7 +308,7 @@
           <span class="env-seal" aria-hidden="true">&#9829;</span>
         </button>
 
-        <article id="letterPaper" class="letter-paper" aria-hidden="true">
+        <article id="letterPaper" class="letter-paper" data-no-swipe="true" aria-hidden="true">
           <button id="closeLetterBtn" class="paper-close" type="button" aria-label="Tutup surat">&times;</button>
           <p class="paper-date" id="letterDate">31 Desember 2026</p>
           <h3 class="paper-salutation" id="letterSalutation">Sayangku,</h3>
@@ -202,15 +318,11 @@
             <strong id="letterSender">Dari Aku</strong>
           </div>
           <div class="paper-actions">
-            <button id="celebrateBtn" class="btn-gold btn-sm" type="button">Tabur Hati &amp; Kembang Api &#10024;</button>
+            <button id="celebrateBtn" class="btn-gold btn-sm" type="button">Rayakan / Kembang Api &#10024;</button>
           </div>
         </article>
 
-        <!-- Akses cepat Lagu Favorit & Jejak Kisah Kita -->
-        <div class="extras-row">
-          <button id="openTimelineBtn" class="chip-mono" type="button">JEJAK KISAH KITA</button>
-          <button id="openPlaylistBtn" class="chip-mono" type="button">LAGU FAVORIT</button>
-        </div>
+        <button id="replayDeckBtn" class="chip-mono replay-chip" type="button">&#8634; KEMBALI KE AWAL</button>
       </div>
     </section>
   </main>
@@ -232,16 +344,6 @@
     <button id="nextSlideBtn" class="nav-btn" type="button" aria-label="Slide berikutnya">&#10095;</button>
   </nav>
 
-  <!-- Modal Jejak Kisah Kita / Lagu Favorit -->
-  <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal-card">
-      <button id="infoModalClose" class="paper-close" type="button" aria-label="Tutup">&times;</button>
-      <p id="infoModalEyebrow" class="mono-label">ARCHIVE</p>
-      <h3 id="infoModalTitle" class="modal-title"></h3>
-      <div id="infoModalBody" class="modal-body"></div>
-    </div>
-  </div>
-
   <!-- Lightbox Foto Fullscreen -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="Tutup">&times;</button>
@@ -259,6 +361,7 @@
     <button id="lbNext" class="lb-btn lb-next" type="button" aria-label="Berikutnya">&#10095;</button>
   </div>
 
+  <!-- SATU elemen audio tunggal untuk seluruh halaman (tidak pernah dobel) -->
   <audio id="audioEl" preload="metadata" loop></audio>
   <script src="script.js"></script>
 </body>

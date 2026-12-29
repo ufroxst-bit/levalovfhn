@@ -1,37 +1,41 @@
 /* =========================================================
    SCRIPT.JS — Kenangan 2026 & Selamat Tahun Baru 2027
-   Edit passcode, tanggal, surat, lagu & caption di CONFIG!
+   7 Slide Terpisah (+ Passcode) + Vinyl Sync + Motion Graphic
+   Semua data yang mudah diedit berada di blok CONFIG!
    ========================================================= */
 
 const CONFIG = {
-  // 1. PASSCODE (Ubah enablePasscode ke false untuk langsung ke ombak bunga)
+  // 1. PASSCODE (Ubah enablePasscode ke false untuk langsung ke slide 1)
   enablePasscode: true,
-  passcode: "2026",
+  passcode: "2812",
   passcodePrompt: "Masukkan 4 digit kode",
-  passcodeHint: "Clue: tahun kenangan kita 😉",
+  passcodeHint: "Besok Tanggal 31 Desember 2026 Yaa.",
   passcodeWrongMsg: "Belum tepat, coba ketik ulang ya.",
 
   // 2. LOVE TIMER (Format: YYYY-MM-DDTHH:mm:ss)
-  startDateISO: "2026-01-01T00:00:00",
-  timerLabel: "PERJALANAN KITA",
+  startDateISO: "2026-08-11T00:00:00",
+  timerLabel: "Setiap detik sejak awal perjalanan kita di 2026.",
+  timerSinceNote: "Sejak 11 Agustus 2026",
 
   // 3. SURAT PENUTUP TAHUN BARU 2027
   letterDate: "31 Desember 2026",
   letterSalutation: "Sayangku,",
   letterSender: "Dari Aku",
   letterMessage: [
-    "Terima kasih sudah menjadi bagian paling hangat sepanjang tahun 2026.",
+    "Thank you ya Levani udah jadi the warmest part of my 2026.",
     "",
-    "Dari obrolan sederhana yang selalu nyambung, tawa spontan di pinggir jalan, sampai malam-malam tenang saat kita saling bercerita — semuanya punya tempat tersendiri.",
+    "Dari obrolan receh yang selalu nyambung, ketawa tiba-tiba di pinggir jalan, sampai malem-malem tenang waktu kita saling cerita — semuanya beneran punya tempat sendiri di hati.",
     "",
-    "Selamat Tahun Baru 2027. Semoga langkah kita tetap ringan, saling jaga, dan selalu punya banyak cerita baru di roll film berikutnya."
-  ].join("\n"),
+    "Selamat Tahun Baru 2027. Semoga langkah kita tetap ringan, bisa terus saling jaga, dan punya lebih banyak cerita seru buat disimpen di roll film berikutnya.",
+    "",
+    "I Love You, Levani."
+    ].join("\n"),
 
-  // 4. DAFTAR LAGU (Folder: assets/audio/)
+  // 4. DAFTAR LAGU (Folder: assets/audio/) — 1 audio tunggal tersinkron!
   songs: [
     {
       title: "Kota Ini Tak Sama Tanpamu",
-      artist: "Lagu Pembuka Kita",
+      artist: "For Levani",
       url: "assets/audio/lagu-kotainitaksamatanpamu.mp3"
     },
     {
@@ -51,19 +55,19 @@ const CONFIG = {
     }
   ],
 
-  // 5. JEJAK KISAH KITA
+  // 5. PERJALANAN KITA (Timeline 2026)
   timeline: [
-    { date: "Awal 2026", title: "Obrolan Awal yang Nyambung", text: "Berawal dari reply story dan chat random yang nggak pernah kehabisan topik." },
-    { date: "Pertengahan 2026", title: "Ketemu & Ketawa Bareng", text: "Setiap kali jalan bareng rasanya selalu ringan, seru, dan waktu terasa cepat." },
-    { date: "September 2026", title: "Malam Hangat & Satu Frame", text: "Lampu kota, obrolan tengah malam, dan foto yang jadi cover Date Dump kita." },
+    { date: "11 Agustus 2026", title: "Awal Tak Terduga", text: "Siapa sangka, semua cerita kita di tahun 2026 berawal dari hal sesederhana tanya password WiFi dan ajakan muncak yang tiba-tiba." },
+    { date: "21 Agustus 2026", title: "Pertemuan Kembali", text: "Sejak kita ketemu lagi pas perjalanan ke Gunung Prau itu, aku baru tau kalau tiap jalan bareng kamu semuanya selalu kerasa ringan — nggak perlu jaim, nggak perlu canggung, cukup senyum sama candaan receh yang bikin waktu nggak kerasa udah lewat gitu aja." },
+    { date: "Liburan 2026", title: "Malam Hangat & Satu Frame", text: "Dari malem-malem panjang waktu kamu selalu dateng nemenin aku live jualan batik, sampai obrolan kita yang lanjut sampe malam — di situ aku tau satu hal yang nggak pernah aku sangka sebelumnya, ternyata kamu diam-diam udah jadi tempat paling nyaman buat bercerita." },
     { date: "Okt – Nov 2026", title: "Jalan-Jalan Berdua", text: "Dari foto spontan sampai photobox lucu, semua jadi bagian paling seru dari 2026." },
     { date: "Des 2026 → 2027", title: "Terima Kasih untuk 2026", text: "Semoga cerita kita tetap hangat, kompak, dan terus berlanjut ke tahun 2027." }
   ],
 
-  // 6. DAFTAR FOTO ROLL FILM 35MM (Folder: assets/photos/)
+  // 6. DAFTAR FOTO ROLL FILM 35MM (Foto solo cewek sudah dihapus)
   photos: [
-    { src: "assets/photos/sepatu-rel-kereta.png", caption: "Langkah Berdua", date: "2026", story: "Foto sepatu retro kita di dekat rel kereta." },
-    { src: "assets/photos/20260925_220457966.jpg", caption: "Date Dump Cover", date: "25 Sep 2026", story: "Foto asli di balik cover Date Dump." },
+    { src: "assets/photos/sepatu-rel-kereta.png", caption: "Yang dipost cuma sepatu", date: "2026", story: "Foto sepatu retro kita di dekat rel kereta." },
+    { src: "assets/photos/20260925_220457966.jpg", caption: "Malam Kita", date: "25 Sep 2026", story: "Foto asli di bawah lampu kota." },
     { src: "assets/photos/stitched-final.jpg", caption: "Potongan Cerita", date: "2026", story: "Kolase favorit kita di 2026." },
     { src: "assets/photos/01a1dac3-747c-7183-9f6c-3380938ff486.jpg", caption: "Momen Manis", date: "2026", story: "Selalu bikin senyum." },
     { src: "assets/photos/01a1dac4-f875-7101-ae9a-0483015273f1-pose1.jpg", caption: "Pose Terbaik", date: "2026", story: "Photobox seru." },
@@ -71,15 +75,10 @@ const CONFIG = {
     { src: "assets/photos/20260925_220435987.jpg", caption: "Malam Hangat #1", date: "25 Sep 2026", story: "Di bawah lampu kota." },
     { src: "assets/photos/20260925_220608212.jpg", caption: "Senyum Favorit", date: "25 Sep 2026", story: "Malam yang hangat." },
     { src: "assets/photos/20260925_220614003.jpg", caption: "Satu Frame", date: "25 Sep 2026", story: "September berkesan." },
-    { src: "assets/photos/IMG-20261019-WA0006.jpg", caption: "Cerita Oktober #1", date: "19 Okt 2026", story: "Sore santai." },
-    { src: "assets/photos/IMG-20261019-WA0009.jpg", caption: "Cerita Oktober #2", date: "19 Okt 2026", story: "Momen spontan." },
-    { src: "assets/photos/IMG-20261019-WA0031.jpg", caption: "Cerita Oktober #3", date: "19 Okt 2026", story: "Tersimpan rapi." },
+    { src: "assets/photos/IMG-20261019-WA0031.jpg", caption: "Cerita Oktober", date: "19 Okt 2026", story: "Tersimpan rapi." },
     { src: "assets/photos/IMG-20261115-WA0002.jpg", caption: "Waktu Singkat", date: "15 Nov 2026", story: "Singkat tapi manis." },
-    { src: "assets/photos/IMG-20261122-WA0008.jpg", caption: "Akhir Pekan #1", date: "22 Nov 2026", story: "Weekend bersama." },
-    { src: "assets/photos/IMG-20261122-WA0010.jpg", caption: "Akhir Pekan #2", date: "22 Nov 2026", story: "November hangat." },
-    { src: "assets/photos/IMG-20261202-WA0003.jpg", caption: "Awal Desember #1", date: "2 Des 2026", story: "Lampu malam." },
-    { src: "assets/photos/IMG-20261202-WA0005.jpg", caption: "Awal Desember #2", date: "2 Des 2026", story: "Pembuka Desember." },
-    { src: "assets/photos/IMG-20261204-WA0045.jpg", caption: "Hangat Desember", date: "4 Des 2026", story: "Penghujung tahun." },
+    { src: "assets/photos/IMG-20261122-WA0008.jpg", caption: "Akhir Pekan", date: "22 Nov 2026", story: "Weekend bersama." },
+    { src: "assets/photos/IMG-20261202-WA0005.jpg", caption: "Awal Desember", date: "2 Des 2026", story: "Pembuka Desember." },
     { src: "assets/photos/VID-20261220-WA0003_exported_16266.jpg", caption: "Cuplikan Favorit", date: "20 Des 2026", story: "Tangkap layar favorit." },
     { src: "assets/photos/raw-capture-01.jpg", caption: "Capture Spontan #1", date: "2026", story: "Tanpa rencana." },
     { src: "assets/photos/raw-capture-02.jpg", caption: "Capture Spontan #2", date: "2026", story: "Makin spontan makin lucu." },
@@ -107,8 +106,73 @@ const CONFIG = {
 };
 
 function pad(n) { return n < 10 ? "0" + n : String(n); }
+function fmtTime(sec) {
+  if (!Number.isFinite(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" + s : s}`;
+}
 
-// ---------- CANVAS HATI & KEMBANG API ----------
+// ---------- CANVAS AMBIENT BELAKANG (Partikel Mutiara & Kelopak Melayang) ----------
+const ambientCanvas = document.getElementById("ambientCanvas");
+const actx = ambientCanvas.getContext("2d");
+let aw = (ambientCanvas.width = window.innerWidth);
+let ah = (ambientCanvas.height = window.innerHeight);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ambientPalette = ["#FAF8F5", "#EFE6D5", "#E5DAC3", "#D6CFC5"];
+const ambientItems = [];
+
+function makeAmbientItem(randomY = false) {
+  const isPetal = Math.random() < 0.34;
+  return {
+    isPetal,
+    x: Math.random() * aw,
+    y: randomY ? Math.random() * ah : isPetal ? -16 : ah + 12,
+    r: isPetal ? Math.random() * 4.5 + 3 : Math.random() * 2 + 0.9,
+    vy: isPetal ? Math.random() * 0.55 + 0.25 : -(Math.random() * 0.38 + 0.16),
+    vx: (Math.random() - 0.5) * 0.24,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.02,
+    alpha: Math.random() * 0.32 + 0.14,
+    color: ambientPalette[Math.floor(Math.random() * ambientPalette.length)]
+  };
+}
+
+if (!reduceMotion) {
+  const ambientCount = window.innerWidth < 640 ? 16 : 30;
+  for (let i = 0; i < ambientCount; i++) ambientItems.push(makeAmbientItem(true));
+}
+
+function drawAmbient() {
+  if (reduceMotion) return;
+  actx.clearRect(0, 0, aw, ah);
+  for (const p of ambientItems) {
+    p.x += p.vx + Math.sin(p.y * 0.012) * 0.2;
+    p.y += p.vy;
+    p.rot += p.vrot;
+    if (p.isPetal && p.y > ah + 20) Object.assign(p, makeAmbientItem(false));
+    if (!p.isPetal && p.y < -20) Object.assign(p, makeAmbientItem(false));
+
+    actx.save();
+    actx.globalAlpha = p.alpha;
+    actx.fillStyle = p.color;
+    actx.translate(p.x, p.y);
+    if (p.isPetal) {
+      actx.rotate(p.rot);
+      actx.beginPath();
+      actx.ellipse(0, 0, p.r * 1.4, p.r * 0.72, 0, 0, Math.PI * 2);
+      actx.fill();
+    } else {
+      actx.beginPath();
+      actx.arc(0, 0, p.r, 0, Math.PI * 2);
+      actx.fill();
+    }
+    actx.restore();
+  }
+  requestAnimationFrame(drawAmbient);
+}
+
+// ---------- CANVAS HATI, BINTANG & KEMBANG API ----------
 const fxCanvas = document.getElementById("fxCanvas");
 const ctx = fxCanvas.getContext("2d");
 let cw = (fxCanvas.width = window.innerWidth);
@@ -116,34 +180,86 @@ let ch = (fxCanvas.height = window.innerHeight);
 window.addEventListener("resize", () => {
   cw = fxCanvas.width = window.innerWidth;
   ch = fxCanvas.height = window.innerHeight;
+  aw = ambientCanvas.width = window.innerWidth;
+  ah = ambientCanvas.height = window.innerHeight;
 });
 
 const bursts = [];
-const palette = ["#edd5a5", "#cf8a80", "#f6ede0", "#d6b276"];
+const palette = ["#FAF8F5", "#EFE6D5", "#E5DAC3", "#C8C3BC"];
+const fwPalette = ["#FFFFFF", "#F7F2E8", "#EDD9AE", "#E5B3AE", "#DCD6CE"];
 
-function spawnBursts(x, y, mode = "heart", count = 18) {
-  for (let i = 0; i < count; i++) {
-    const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-    const sp = Math.random() * 3.4 + 1.4;
+function spawnBursts(x, y, mode = "heart", count = 18, colors = palette) {
+  const maxParticles = window.innerWidth < 640 ? Math.min(count, 18) : count;
+  for (let i = 0; i < maxParticles; i++) {
+    const a = (Math.PI * 2 * i) / maxParticles + (Math.random() - 0.5) * 0.35;
+    const sp = Math.random() * 3.4 + 1.3;
     bursts.push({
       mode, x, y,
-      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (mode === "heart" ? 1 : 0),
-      size: mode === "heart" ? Math.random() * 7 + 6 : Math.random() * 2.5 + 1.6,
-      alpha: 1, decay: Math.random() * 0.015 + 0.014,
-      color: palette[i % palette.length]
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - (mode === "heart" || mode === "petal" ? 1 : 0),
+      size: mode === "heart" ? Math.random() * 7 + 6 : mode === "petal" ? Math.random() * 4 + 3 : Math.random() * 2.5 + 1.6,
+      rot: Math.random() * Math.PI * 2,
+      alpha: 1,
+      decay: Math.random() * 0.015 + 0.015,
+      color: colors[i % colors.length]
     });
   }
 }
+
+function launchCinematicFireworks(salvos = 3) {
+  for (let s = 0; s < salvos; s++) {
+    setTimeout(() => {
+      const fx = window.innerWidth * (0.2 + Math.random() * 0.6);
+      const fy = window.innerHeight * (0.18 + Math.random() * 0.28);
+      spawnBursts(fx, fy, "spark", 28, fwPalette);
+    }, s * 260);
+  }
+}
+
+function spawnTapBloom(x, y) {
+  const colors = ["#F7F2E8", "#EFE6D5", "#E5B3AE", "#E8C69A", "#FAF8F5"];
+  const c = colors[Math.floor(Math.random() * colors.length)];
+  const el = document.createElement("div");
+  el.className = "tap-bloom";
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  el.innerHTML = `<svg viewBox="0 0 40 40" width="32" height="32" fill="none"><g transform="translate(20,20)">
+    <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="${c}" transform="rotate(0)" />
+    <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="${c}" transform="rotate(72)" />
+    <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="${c}" transform="rotate(144)" />
+    <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="${c}" transform="rotate(216)" />
+    <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="${c}" transform="rotate(288)" />
+    <circle cx="0" cy="0" r="3.4" fill="#1F1F22" />
+  </g></svg>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1550);
+}
+
+// Percikan mini (bintang kecil / kelopak) di setiap tap kosong pada layar
+document.addEventListener("pointerdown", (e) => {
+  if (reduceMotion) return;
+  if (e.target.closest("button") || e.target.closest("input") || e.target.closest(".film-frame") || e.target.closest(".receipt-row")) return;
+  if (mainSlides[0].classList.contains("is-active") && !slidePasscode.classList.contains("is-active")) return; // ombak bunga punya tapBloom sendiri
+  const mode = Math.random() < 0.5 ? "spark" : "petal";
+  spawnBursts(e.clientX, e.clientY, mode, 7, fwPalette);
+}, { passive: true });
 
 function drawFx() {
   ctx.clearRect(0, 0, cw, ch);
   for (let i = bursts.length - 1; i >= 0; i--) {
     const b = bursts[i];
-    b.x += b.vx; b.y += b.vy;
+    b.x += b.vx;
+    b.y += b.vy;
     b.vy += b.mode === "spark" ? 0.05 : 0.03;
+    b.rot += 0.05;
     b.alpha -= b.decay;
-    if (b.alpha <= 0) { bursts.splice(i, 1); continue; }
-    ctx.save(); ctx.globalAlpha = b.alpha; ctx.fillStyle = b.color;
+    if (b.alpha <= 0) {
+      bursts.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.globalAlpha = b.alpha;
+    ctx.fillStyle = b.color;
     if (b.mode === "heart") {
       const s = b.size;
       ctx.beginPath();
@@ -153,21 +269,32 @@ function drawFx() {
       ctx.bezierCurveTo(b.x, b.y + s, b.x + s / 2, b.y + s * 0.72, b.x + s / 2, b.y + s * 0.3);
       ctx.bezierCurveTo(b.x + s / 2, b.y, b.x, b.y, b.x, b.y + s * 0.3);
       ctx.fill();
+    } else if (b.mode === "petal") {
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, b.size * 1.4, b.size * 0.75, 0, 0, Math.PI * 2);
+      ctx.fill();
     } else {
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
   requestAnimationFrame(drawFx);
 }
 
-// ---------- SLIDE CONTROLLER ----------
+// ---------- SLIDE DECK CONTROLLER (7 SLIDE TERPISAH) ----------
 const slidePasscode = document.getElementById("slidePasscode");
 const mainSlides = [
-  document.getElementById("slideOpening"),
-  document.getElementById("slideDateDump"),
-  document.getElementById("slideFilmRoll"),
-  document.getElementById("slideLetter")
+  document.getElementById("slideOpening"),     // 0: Ombak Bunga
+  document.getElementById("slideDateDump"),    // 1: Cover Date Dump
+  document.getElementById("slideTimer"),       // 2: Love Timer
+  document.getElementById("slidePerjalanan"),  // 3: Perjalanan Kita
+  document.getElementById("slideFilmRoll"),    // 4: Roll Film 35mm
+  document.getElementById("slideMusic"),       // 5: Favorit Musik (Vinyl)
+  document.getElementById("slideLetter")       // 6: Surat Tahun Baru 2027
 ];
 const deckHeader = document.getElementById("deckHeader");
 const bottomNav = document.getElementById("bottomNav");
@@ -189,8 +316,7 @@ function fireFlash() {
 
 function updateProgress(idx) {
   if (!slideProgressBar) return;
-  const pct = mainSlides.length > 1 ? ((idx + 1) / mainSlides.length) * 100 : 100;
-  slideProgressBar.style.width = `${pct}%`;
+  slideProgressBar.style.width = `${((idx + 1) / mainSlides.length) * 100}%`;
 }
 
 function renderDots() {
@@ -229,41 +355,19 @@ function goSlide(idx) {
     dateDumpScene.classList.remove("is-entered");
     void dateDumpScene.offsetWidth;
     setTimeout(() => dateDumpScene.classList.add("is-entered"), 160);
+  } else if (dateDumpScene) {
+    dateDumpScene.style.transform = "";
   }
 }
-
-// ---------- PARALLAX DEPTH HALUS (Desktop & Touch) ----------
-(function initParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const nodes = Array.from(document.querySelectorAll("[data-depth]"));
-  if (!nodes.length) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-
-  window.addEventListener("pointermove", (e) => {
-    tx = (e.clientX / window.innerWidth - 0.5) * 2;
-    ty = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  function tick() {
-    cx += (tx - cx) * 0.06;
-    cy += (ty - cy) * 0.06;
-    for (const el of nodes) {
-      const depth = Number(el.dataset.depth) || 0;
-      el.style.translate = `${(cx * depth).toFixed(2)}px ${(cy * depth).toFixed(2)}px`;
-    }
-    requestAnimationFrame(tick);
-  }
-  tick();
-})();
 
 prevSlideBtn.addEventListener("click", () => goSlide(curSlide - 1));
 nextSlideBtn.addEventListener("click", () => goSlide(curSlide + 1));
 
-// Swipe di HP (diabaikan saat menyentuh roll film / modal / lightbox)
+// Swipe HP (tidak bentrok dengan roll film / kontrol musik / surat / lightbox)
 let tx = 0, ty = 0, skipSwipe = false;
 document.addEventListener("touchstart", (e) => {
   skipSwipe = slidePasscode.classList.contains("is-active") ||
-    Boolean(e.target.closest("[data-no-swipe]") || e.target.closest(".modal") || e.target.closest(".lightbox"));
+    Boolean(e.target.closest("[data-no-swipe]") || e.target.closest(".lightbox"));
   tx = e.changedTouches[0].clientX;
   ty = e.changedTouches[0].clientY;
 }, { passive: true });
@@ -276,7 +380,43 @@ document.addEventListener("touchend", (e) => {
   }
 }, { passive: true });
 
-// ---------- SLIDE 1: PASSCODE ----------
+// Navigasi keyboard desktop
+document.addEventListener("keydown", (e) => {
+  if (lightbox.classList.contains("is-open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+    return;
+  }
+  if (slidePasscode.classList.contains("is-active")) return;
+  const tag = e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.key === "ArrowRight") goSlide(curSlide + 1);
+  if (e.key === "ArrowLeft") goSlide(curSlide - 1);
+});
+
+// Parallax depth halus
+(function initParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const nodes = Array.from(document.querySelectorAll("[data-depth]"));
+  if (!nodes.length) return;
+  let px = 0, py = 0, cx = 0, cy = 0;
+  window.addEventListener("pointermove", (e) => {
+    px = (e.clientX / window.innerWidth - 0.5) * 2;
+    py = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+  (function tick() {
+    cx += (px - cx) * 0.06;
+    cy += (py - cy) * 0.06;
+    for (const el of nodes) {
+      const d = Number(el.dataset.depth) || 0;
+      el.style.translate = `${(cx * d).toFixed(2)}px ${(cy * d).toFixed(2)}px`;
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// ---------- PASSCODE ----------
 const passcodeForm = document.getElementById("passcodeForm");
 const passcodeInput = document.getElementById("passcodeInput");
 const lockDots = Array.from(document.querySelectorAll("#lockDots span"));
@@ -287,28 +427,29 @@ const lockHintText = document.getElementById("lockHintText");
 document.getElementById("lockPrompt").textContent = CONFIG.passcodePrompt;
 lockHintText.textContent = CONFIG.passcodeHint;
 lockHintBtn.addEventListener("click", () => { lockHintText.hidden = !lockHintText.hidden; });
-
 passcodeInput.addEventListener("input", () => {
   const len = passcodeInput.value.length;
   lockDots.forEach((d, i) => d.classList.toggle("filled", i < len));
 });
-
 passcodeForm.addEventListener("submit", (e) => {
   e.preventDefault();
   if (passcodeInput.value.trim() === String(CONFIG.passcode).trim()) {
     lockMsg.textContent = "";
-    spawnBursts(window.innerWidth / 2, window.innerHeight / 2, "heart", 18);
-    enterMainDeck();
+    launchCinematicFireworks(3);
+    spawnBursts(window.innerWidth / 2, window.innerHeight / 2, "heart", 14, fwPalette);
+    setTimeout(enterMainDeck, 360);
   } else {
     lockMsg.textContent = CONFIG.passcodeWrongMsg;
     const wrap = passcodeInput.parentElement;
-    wrap.classList.remove("is-shake"); void wrap.offsetWidth; wrap.classList.add("is-shake");
+    wrap.classList.remove("is-shake");
+    void wrap.offsetWidth;
+    wrap.classList.add("is-shake");
     passcodeInput.value = "";
     lockDots.forEach((d) => d.classList.remove("filled"));
   }
 });
 
-// ---------- SLIDE 2: OMBAK BUNGA ----------
+// ---------- SLIDE 1: OMBAK BUNGA ----------
 const flowerWaveEl = document.getElementById("flowerWave");
 function initFlowerWave() {
   const files = Array.from({ length: 8 }, (_, i) => `assets/flowers/flower_${i + 1}.png`);
@@ -344,6 +485,7 @@ function initFlowerWave() {
 
 mainSlides[0].addEventListener("pointerdown", (e) => {
   if (e.target.closest("button")) return;
+  spawnTapBloom(e.clientX, e.clientY);
   flowerWaveEl.querySelectorAll(".fw-item").forEach((el) => {
     const r = el.getBoundingClientRect();
     if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < 110) {
@@ -351,74 +493,72 @@ mainSlides[0].addEventListener("pointerdown", (e) => {
       setTimeout(() => el.classList.remove("is-pop"), 400);
     }
   });
-  for (let i = 0; i < 6; i++) {
-    const p = document.createElement("span");
-    p.className = "fw-petal";
-    const a = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
-    p.style.left = `${e.clientX}px`; p.style.top = `${e.clientY}px`;
-    p.style.background = palette[i % palette.length];
-    p.style.setProperty("--dx", `${Math.cos(a) * 48}px`);
-    p.style.setProperty("--dy", `${Math.sin(a) * 48 - 16}px`);
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 980);
-  }
 });
+
+// Cover Date Dump: Parallax / 3D Tilt halus
+if (dateDumpScene && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+  mainSlides[1].addEventListener("pointermove", (e) => {
+    if (curSlide !== 1) return;
+    const rx = ((e.clientY / window.innerHeight) - 0.5) * -9;
+    const ry = ((e.clientX / window.innerWidth) - 0.5) * 9;
+    dateDumpScene.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  }, { passive: true });
+  mainSlides[1].addEventListener("pointerleave", () => {
+    dateDumpScene.style.transform = "";
+  });
+}
 
 document.getElementById("openMemoriesBtn").addEventListener("click", () => {
   playTrack(0);
-  spawnBursts(window.innerWidth / 2, window.innerHeight * 0.45, "spark", 24);
+  spawnBursts(window.innerWidth / 2, window.innerHeight * 0.45, "spark", 22);
   goSlide(1);
 });
 
-// ---------- LOVE TIMER ----------
+// ---------- SLIDE 3: LOVE TIMER ----------
 const startDate = new Date(CONFIG.startDateISO).getTime();
 document.getElementById("timerLabel").textContent = CONFIG.timerLabel;
-const timerValue = document.getElementById("timerValue");
+document.getElementById("timerSinceNote").textContent = CONFIG.timerSinceNote;
+const tDays = document.getElementById("tDays");
+const tHours = document.getElementById("tHours");
+const tMinutes = document.getElementById("tMinutes");
+const tSeconds = document.getElementById("tSeconds");
+
 function updateTimer() {
   const diff = Math.max(0, Date.now() - startDate);
-  const d = pad(Math.floor(diff / 86400000));
-  const h = pad(Math.floor((diff % 86400000) / 3600000));
-  const m = pad(Math.floor((diff % 3600000) / 60000));
-  const s = pad(Math.floor((diff % 60000) / 1000));
-  timerValue.textContent = `${d}H : ${h}J : ${m}M : ${s}D`;
+  tDays.textContent = pad(Math.floor(diff / 86400000));
+  tHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+  tMinutes.textContent = pad(Math.floor((diff % 3600000) / 60000));
+  const nextSec = pad(Math.floor((diff % 60000) / 1000));
+  if (tSeconds.textContent !== nextSec) {
+    tSeconds.textContent = nextSec;
+    tSeconds.classList.remove("is-tick");
+    void tSeconds.offsetWidth;
+    tSeconds.classList.add("is-tick");
+  }
 }
 
-// ---------- MUSIC PLAYER PERSISTEN ----------
-const audioEl = document.getElementById("audioEl");
-const musicPlayer = document.getElementById("musicPlayer");
-const mpTitle = document.getElementById("mpTitle");
-const playPauseBtn = document.getElementById("playPauseBtn");
-let trackIdx = 0;
-
-function updatePlayerUI(playing) {
-  mpTitle.textContent = CONFIG.songs[trackIdx].title;
-  playPauseBtn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
-  musicPlayer.classList.toggle("is-playing", playing);
-  document.querySelectorAll(".track-row").forEach((r, i) => r.classList.toggle("is-active", i === trackIdx && playing));
+// ---------- SLIDE 4: PERJALANAN KITA ----------
+function renderTimeline() {
+  const el = document.getElementById("timelineList");
+  el.innerHTML = CONFIG.timeline.map((t) =>
+    `<div class="tl-row"><span class="mono-label">${t.date}</span><h4>${t.title}</h4><p>${t.text}</p></div>`
+  ).join("");
 }
 
-function playTrack(idx) {
-  trackIdx = (idx + CONFIG.songs.length) % CONFIG.songs.length;
-  audioEl.src = CONFIG.songs[trackIdx].url;
-  audioEl.volume = 0.65;
-  audioEl.play().then(() => updatePlayerUI(true)).catch(() => updatePlayerUI(false));
-}
-
-playPauseBtn.addEventListener("click", () => {
-  if (!audioEl.src) { playTrack(trackIdx); return; }
-  if (audioEl.paused) audioEl.play().then(() => updatePlayerUI(true)).catch(() => {});
-  else { audioEl.pause(); updatePlayerUI(false); }
-});
-document.getElementById("prevTrackBtn").addEventListener("click", () => playTrack(trackIdx - 1));
-document.getElementById("nextTrackBtn").addEventListener("click", () => playTrack(trackIdx + 1));
-
-// ---------- ROLL FILM 35MM ----------
+// ---------- SLIDE 5: ROLL FILM 35MM ----------
 const filmViewport = document.getElementById("filmViewport");
 const filmTrack = document.getElementById("filmTrack");
 const filmToggleBtn = document.getElementById("filmToggleBtn");
 document.getElementById("filmCount").textContent = `${CONFIG.photos.length} FRAMES`;
 
-let autoFilm = true, filmPaused = false, dragging = false, dragX = 0, dragScroll = 0, acc = 0;
+let autoFilm = true;
+let filmPaused = false;
+let dragging = false;
+let didDrag = false;
+let dragX = 0;
+let dragScroll = 0;
+let acc = 0;
+let resumeFilmTimer = null;
 
 function renderFilm() {
   filmTrack.innerHTML = CONFIG.photos.map((p, idx) => `
@@ -429,34 +569,199 @@ function renderFilm() {
     </article>
   `).join("");
   filmTrack.querySelectorAll(".film-frame").forEach((el) => {
-    el.addEventListener("click", () => openLightbox(Number(el.dataset.idx)));
+    const idx = Number(el.dataset.idx);
+    el.addEventListener("click", () => {
+      if (didDrag) return;
+      openLightbox(idx);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(idx);
+      }
+    });
   });
 }
 
 function stepFilm() {
-  if (curSlide === 2 && !slidePasscode.classList.contains("is-active") && autoFilm && !filmPaused && !dragging && !lightbox.classList.contains("is-open")) {
+  if (
+    curSlide === 4 &&
+    !slidePasscode.classList.contains("is-active") &&
+    autoFilm &&
+    !filmPaused &&
+    !dragging &&
+    !lightbox.classList.contains("is-open")
+  ) {
     acc += 0.65;
     if (acc >= 1) {
-      const px = Math.floor(acc); acc -= px;
+      const px = Math.floor(acc);
+      acc -= px;
       filmViewport.scrollLeft += px;
-      if (filmViewport.scrollLeft + filmViewport.clientWidth >= filmViewport.scrollWidth - 2) filmViewport.scrollLeft = 0;
+      if (filmViewport.scrollLeft + filmViewport.clientWidth >= filmViewport.scrollWidth - 2) {
+        filmViewport.scrollLeft = 0;
+      }
     }
   }
   requestAnimationFrame(stepFilm);
 }
 
 filmViewport.addEventListener("mouseenter", () => { filmPaused = true; });
-filmViewport.addEventListener("mouseleave", () => { filmPaused = false; dragging = false; filmViewport.classList.remove("is-dragging"); });
-filmViewport.addEventListener("touchstart", () => { filmPaused = true; }, { passive: true });
-filmViewport.addEventListener("touchend", () => { setTimeout(() => { filmPaused = false; }, 1600); }, { passive: true });
-filmViewport.addEventListener("mousedown", (e) => { dragging = true; dragX = e.pageX - filmViewport.offsetLeft; dragScroll = filmViewport.scrollLeft; filmViewport.classList.add("is-dragging"); });
-filmViewport.addEventListener("mousemove", (e) => { if (!dragging) return; e.preventDefault(); filmViewport.scrollLeft = dragScroll - (e.pageX - filmViewport.offsetLeft - dragX) * 1.4; });
-window.addEventListener("mouseup", () => { dragging = false; filmViewport.classList.remove("is-dragging"); });
-filmToggleBtn.addEventListener("click", () => { autoFilm = !autoFilm; filmToggleBtn.textContent = autoFilm ? "JEDA ROLL" : "PUTAR ROLL"; });
+filmViewport.addEventListener("mouseleave", () => {
+  filmPaused = false;
+  dragging = false;
+  filmViewport.classList.remove("is-dragging");
+});
+filmViewport.addEventListener("touchstart", () => {
+  clearTimeout(resumeFilmTimer);
+  filmPaused = true;
+}, { passive: true });
+filmViewport.addEventListener("touchend", () => {
+  clearTimeout(resumeFilmTimer);
+  resumeFilmTimer = setTimeout(() => { filmPaused = false; }, 1600);
+}, { passive: true });
+filmViewport.addEventListener("mousedown", (e) => {
+  dragging = true;
+  didDrag = false;
+  dragX = e.pageX - filmViewport.offsetLeft;
+  dragScroll = filmViewport.scrollLeft;
+  filmViewport.classList.add("is-dragging");
+});
+filmViewport.addEventListener("mousemove", (e) => {
+  if (!dragging) return;
+  const delta = e.pageX - filmViewport.offsetLeft - dragX;
+  if (Math.abs(delta) > 6) didDrag = true;
+  e.preventDefault();
+  filmViewport.scrollLeft = dragScroll - delta * 1.4;
+});
+window.addEventListener("mouseup", () => {
+  if (!dragging) return;
+  dragging = false;
+  filmViewport.classList.remove("is-dragging");
+  setTimeout(() => { didDrag = false; }, 30);
+});
+filmToggleBtn.addEventListener("click", () => {
+  autoFilm = !autoFilm;
+  filmToggleBtn.textContent = autoFilm ? "JEDA ROLL" : "PUTAR ROLL";
+});
+
+// ---------- SLIDE 6 + FLOATING PLAYER: SINKRON 1 AUDIO TUNGGAL ----------
+const audioEl = document.getElementById("audioEl");
+const musicPlayer = document.getElementById("musicPlayer");
+const mpTitle = document.getElementById("mpTitle");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const vinylWrap = document.getElementById("vinylWrap");
+const vinylSongTitle = document.getElementById("vinylSongTitle");
+const vinylSongArtist = document.getElementById("vinylSongArtist");
+const vmPlayBtn = document.getElementById("vmPlayBtn");
+const vmPrevBtn = document.getElementById("vmPrevBtn");
+const vmNextBtn = document.getElementById("vmNextBtn");
+const vmSeek = document.getElementById("vmSeek");
+const vmCurTime = document.getElementById("vmCurTime");
+const vmDurTime = document.getElementById("vmDurTime");
+const receiptList = document.getElementById("musicReceiptList");
+let trackIdx = 0;
+
+function renderReceipt() {
+  receiptList.innerHTML = CONFIG.songs.map((s, i) => `
+    <button type="button" class="receipt-row" data-song="${i}">
+      <span class="receipt-row-info">
+        <span class="receipt-row-title">${s.title}</span>
+        <span class="receipt-row-artist">${s.artist}</span>
+      </span>
+      <span class="receipt-num">${pad(i + 1)}</span>
+    </button>
+  `).join("");
+  receiptList.querySelectorAll(".receipt-row").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.song);
+      if (i === trackIdx && !audioEl.paused) {
+        audioEl.pause();
+        syncAudioUI(false);
+      } else {
+        playTrack(i);
+      }
+    });
+  });
+}
+
+const vinylEq = document.getElementById("vinylEq");
+const vinylNotes = document.getElementById("vinylNotes");
+let noteSpawnTimer = null;
+
+function spawnVinylNote() {
+  if (!vinylNotes || reduceMotion || audioEl.paused || curSlide !== 5) return;
+  const glyphs = ["♪", "♫", "•"];
+  const n = document.createElement("span");
+  n.className = "vinyl-note";
+  n.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+  n.style.setProperty("--nx", `${((Math.random() - 0.5) * 90).toFixed(0)}px`);
+  n.style.left = `${(32 + Math.random() * 36).toFixed(0)}%`;
+  vinylNotes.appendChild(n);
+  setTimeout(() => n.remove(), 2450);
+}
+
+function syncAudioUI(playing) {
+  const song = CONFIG.songs[trackIdx];
+  mpTitle.textContent = song.title;
+  vinylSongTitle.textContent = song.title;
+  vinylSongArtist.textContent = song.artist;
+  const icon = playing ? "&#10074;&#10074;" : "&#9654;";
+  playPauseBtn.innerHTML = icon;
+  vmPlayBtn.innerHTML = icon;
+  musicPlayer.classList.toggle("is-playing", playing);
+  vinylWrap.classList.toggle("is-spinning", playing);
+  if (vinylEq) vinylEq.classList.toggle("is-playing", playing);
+  receiptList.querySelectorAll(".receipt-row").forEach((r, i) => r.classList.toggle("is-active", i === trackIdx));
+  if (playing && !noteSpawnTimer) noteSpawnTimer = setInterval(spawnVinylNote, 780);
+  if (!playing && noteSpawnTimer) { clearInterval(noteSpawnTimer); noteSpawnTimer = null; }
+}
+
+function playTrack(idx) {
+  trackIdx = (idx + CONFIG.songs.length) % CONFIG.songs.length;
+  audioEl.src = CONFIG.songs[trackIdx].url;
+  audioEl.volume = 0.65;
+  audioEl.play().then(() => syncAudioUI(true)).catch(() => syncAudioUI(false));
+}
+
+function toggleAudio() {
+  if (!audioEl.src) {
+    playTrack(trackIdx);
+    return;
+  }
+  if (audioEl.paused) {
+    audioEl.play().then(() => syncAudioUI(true)).catch(() => {});
+  } else {
+    audioEl.pause();
+    syncAudioUI(false);
+  }
+}
+
+playPauseBtn.addEventListener("click", toggleAudio);
+vmPlayBtn.addEventListener("click", toggleAudio);
+document.getElementById("prevTrackBtn").addEventListener("click", () => playTrack(trackIdx - 1));
+document.getElementById("nextTrackBtn").addEventListener("click", () => playTrack(trackIdx + 1));
+vmPrevBtn.addEventListener("click", () => playTrack(trackIdx - 1));
+vmNextBtn.addEventListener("click", () => playTrack(trackIdx + 1));
+
+audioEl.addEventListener("timeupdate", () => {
+  vmCurTime.textContent = fmtTime(audioEl.currentTime);
+  if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+    vmDurTime.textContent = fmtTime(audioEl.duration);
+    vmSeek.value = String((audioEl.currentTime / audioEl.duration) * 100);
+  }
+});
+audioEl.addEventListener("pause", () => syncAudioUI(false));
+audioEl.addEventListener("play", () => syncAudioUI(true));
+vmSeek.addEventListener("input", () => {
+  if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+    audioEl.currentTime = (Number(vmSeek.value) / 100) * audioEl.duration;
+  }
+});
 
 // ---------- LIGHTBOX ----------
 const lightbox = document.getElementById("lightbox");
 let lbIdx = 0;
+
 function updateLightbox() {
   const item = CONFIG.photos[lbIdx];
   document.getElementById("lbImage").src = item.src;
@@ -465,14 +770,27 @@ function updateLightbox() {
   document.getElementById("lbMeta").textContent = `#${pad(lbIdx + 1)} • ${item.date}`;
   document.getElementById("lbStory").textContent = item.story || "";
 }
-function openLightbox(idx) { lbIdx = idx; updateLightbox(); lightbox.classList.add("is-open"); lightbox.setAttribute("aria-hidden", "false"); }
-function closeLightbox() { lightbox.classList.remove("is-open"); lightbox.setAttribute("aria-hidden", "true"); }
+function openLightbox(idx) {
+  lbIdx = idx;
+  updateLightbox();
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+function closeLightbox() {
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+function stepLightbox(dir) {
+  lbIdx = (lbIdx + dir + CONFIG.photos.length) % CONFIG.photos.length;
+  updateLightbox();
+}
+
 document.getElementById("lbClose").addEventListener("click", closeLightbox);
-document.getElementById("lbPrev").addEventListener("click", () => { lbIdx = (lbIdx - 1 + CONFIG.photos.length) % CONFIG.photos.length; updateLightbox(); });
-document.getElementById("lbNext").addEventListener("click", () => { lbIdx = (lbIdx + 1) % CONFIG.photos.length; updateLightbox(); });
+document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 
-// ---------- SURAT TYPEWRITER ----------
+// ---------- SLIDE 7: SURAT TYPEWRITER & REPLAY ----------
 const envelopeBtn = document.getElementById("envelopeBtn");
 const letterPaper = document.getElementById("letterPaper");
 const typewriterBody = document.getElementById("typewriterBody");
@@ -486,69 +804,53 @@ function startTyping() {
   typewriterBody.textContent = "";
   typewriterBody.classList.remove("done");
   let i = 0;
-  function tick() {
+  (function tick() {
     if (i < CONFIG.letterMessage.length) {
       const ch = CONFIG.letterMessage.charAt(i++);
       typewriterBody.textContent += ch;
       typeTimer = setTimeout(tick, ch === "\n" ? 160 : ch === "." || ch === "," ? 80 : 22);
-    } else typewriterBody.classList.add("done");
-  }
-  tick();
+    } else {
+      typewriterBody.classList.add("done");
+      launchCinematicFireworks(4);
+    }
+  })();
 }
 
 envelopeBtn.addEventListener("click", () => {
+  if (envelopeBtn.classList.contains("is-open")) return;
   envelopeBtn.classList.add("is-open");
-  setTimeout(() => { envelopeBtn.classList.add("is-hidden"); letterPaper.classList.add("is-visible"); startTyping(); }, 450);
+  launchCinematicFireworks(2);
+  setTimeout(() => {
+    envelopeBtn.classList.add("is-hidden");
+    letterPaper.classList.add("is-visible");
+    letterPaper.setAttribute("aria-hidden", "false");
+    startTyping();
+  }, 450);
 });
 document.getElementById("closeLetterBtn").addEventListener("click", () => {
   clearTimeout(typeTimer);
   letterPaper.classList.remove("is-visible");
+  letterPaper.setAttribute("aria-hidden", "true");
   envelopeBtn.classList.remove("is-hidden", "is-open");
 });
 document.getElementById("celebrateBtn").addEventListener("click", () => {
-  spawnBursts(window.innerWidth * 0.3, window.innerHeight * 0.32, "spark", 24);
-  spawnBursts(window.innerWidth * 0.7, window.innerHeight * 0.32, "spark", 24);
-  spawnBursts(window.innerWidth * 0.5, window.innerHeight * 0.5, "heart", 20);
+  launchCinematicFireworks(4);
+  spawnBursts(window.innerWidth * 0.5, window.innerHeight * 0.48, "heart", 18, fwPalette);
 });
-
-// ---------- MODAL JEJAK KISAH & LAGU FAVORIT ----------
-const infoModal = document.getElementById("infoModal");
-const infoEyebrow = document.getElementById("infoModalEyebrow");
-const infoTitle = document.getElementById("infoModalTitle");
-const infoBody = document.getElementById("infoModalBody");
-
-document.getElementById("openTimelineBtn").addEventListener("click", () => {
-  infoEyebrow.textContent = "CHAPTERS • 2026";
-  infoTitle.textContent = "Jejak Kisah Kita";
-  infoBody.innerHTML = CONFIG.timeline.map((t) =>
-    `<div class="tl-row"><span class="mono-label">${t.date}</span><h4>${t.title}</h4><p>${t.text}</p></div>`
-  ).join("");
-  infoModal.classList.add("is-open");
-});
-
-document.getElementById("openPlaylistBtn").addEventListener("click", () => {
-  infoEyebrow.textContent = "SOUNDTRACK • 2026";
-  infoTitle.textContent = "Lagu Favorit Kita";
-  infoBody.innerHTML = CONFIG.songs.map((s, i) =>
-    `<button type="button" class="track-row ${i === trackIdx && !audioEl.paused ? "is-active" : ""}" data-t="${i}"><span>&#9654;</span><div><strong>${s.title}</strong><small>${s.artist}</small></div></button>`
-  ).join("");
-  infoBody.querySelectorAll(".track-row").forEach((b) => {
-    b.addEventListener("click", () => playTrack(Number(b.dataset.t)));
-  });
-  infoModal.classList.add("is-open");
-});
-
-document.getElementById("infoModalClose").addEventListener("click", () => infoModal.classList.remove("is-open"));
-infoModal.addEventListener("click", (e) => { if (e.target === infoModal) infoModal.classList.remove("is-open"); });
+document.getElementById("replayDeckBtn").addEventListener("click", () => goSlide(0));
 
 // ---------- INIT ----------
 document.addEventListener("DOMContentLoaded", () => {
   renderDots();
   initFlowerWave();
+  renderTimeline();
+  renderFilm();
+  renderReceipt();
+  syncAudioUI(false);
+  drawAmbient();
   drawFx();
   updateTimer();
   setInterval(updateTimer, 1000);
-  renderFilm();
   stepFilm();
   if (!CONFIG.enablePasscode) enterMainDeck();
 });
