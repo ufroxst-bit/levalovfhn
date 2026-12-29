@@ -36,7 +36,7 @@
   <header id="deckHeader" class="deck-header" aria-label="Indikator slide" hidden>
     <span class="mono-label">2026 &bull; 2027</span>
     <div id="slideDots" class="slide-dots" role="tablist" aria-label="Pilih slide"></div>
-    <span id="slideCounter" class="mono-label">01 / 07</span>
+    <span id="slideCounter" class="mono-label">01 / 08</span>
   </header>
 
   <main class="deck">
@@ -323,6 +323,68 @@
         </article>
 
         <button id="replayDeckBtn" class="chip-mono replay-chip" type="button">&#8634; KEMBALI KE AWAL</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: POSTER "HAPPY NEW YEAR — TUGU JOGJA" (KLIMAKS)
+         ========================================================= -->
+    <section id="slideTuguHNY" class="slide slide-tugu-hny" aria-label="Happy New Year Tugu Jogja">
+      <div class="tugu-wrapper">
+        <div id="tuguPosterStage" class="tugu-poster-stage" role="region" aria-label="Poster Happy New Year Tugu Jogja">
+          <!-- Layer 1: Background Tugu Jogja -->
+          <div class="th-bg-wrap" aria-hidden="true">
+            <img src="assets/tugu-hny/bg-tugu-jogja.jpg" alt="" class="th-bg" />
+            <div class="th-bg-vignette"></div>
+          </div>
+
+          <!-- Layer 2: Canvas Fireworks Halus + Kembang Api & Flare Full Screen -->
+          <canvas id="tuguFwCanvas" class="th-fw-canvas" aria-hidden="true"></canvas>
+          <div class="th-fw-layer" aria-hidden="true">
+            <img src="assets/tugu-hny/flare-top.png" alt="" class="th-fw-item th-flare-top" />
+            <img src="assets/tugu-hny/fw-left.png" alt="" class="th-fw-item th-fw-left" />
+            <img src="assets/tugu-hny/fw-right.png" alt="" class="th-fw-item th-fw-right" />
+            <img src="assets/tugu-hny/fw-center.png" alt="" class="th-fw-item th-fw-center" />
+          </div>
+
+          <!-- Layer 3: Teks "HAPPY NEW YEAR" -->
+          <div class="th-title-wrap">
+            <img src="assets/tugu-hny/text-happy-new-year.png" alt="Happy New Year" class="th-title" />
+          </div>
+
+          <!-- Backdrop lembut saat salah satu polaroid diperbesar -->
+          <div id="thFocusDim" class="th-focus-dim" aria-hidden="true"></div>
+
+          <!-- Layer 4: 6 Foto Polaroid (3 kiri, 1 tengah, 2 kanan) -->
+          <button type="button" class="th-polaroid p1" data-polaroid="1" aria-label="Perbesar polaroid selfie kereta">
+            <img src="assets/tugu-hny/polaroid_1.png" alt="Selfie berdua di kereta" />
+          </button>
+          <button type="button" class="th-polaroid p2" data-polaroid="2" aria-label="Perbesar polaroid Tugu Jogja 1">
+            <img src="assets/tugu-hny/polaroid_2.png" alt="Berdua di depan Tugu Jogja malam" />
+          </button>
+          <button type="button" class="th-polaroid p3" data-polaroid="3" aria-label="Perbesar polaroid photobox Tugu Jogja">
+            <img src="assets/tugu-hny/polaroid_3.png" alt="Strip photobox di depan Tugu Jogja" />
+          </button>
+          <button type="button" class="th-polaroid p4" data-polaroid="4" aria-label="Perbesar polaroid eskalator">
+            <img src="assets/tugu-hny/polaroid_4.png" alt="Selfie berdua di eskalator" />
+          </button>
+          <button type="button" class="th-polaroid p5" data-polaroid="5" aria-label="Perbesar polaroid langkah berdua">
+            <img src="assets/tugu-hny/polaroid_5.png" alt="Sepatu berdua di dekat rel kereta" />
+          </button>
+          <button type="button" class="th-polaroid p6" data-polaroid="6" aria-label="Perbesar polaroid Tugu Jogja 2">
+            <img src="assets/tugu-hny/polaroid_6.png" alt="Kenangan malam di Tugu Jogja" />
+          </button>
+
+          <!-- Layer 5: Subjek Utama — Foto Berdua Cutout -->
+          <div class="th-couple-wrap" aria-hidden="true">
+            <img src="assets/tugu-hny/couple-cutout.png" alt="" class="th-couple" />
+          </div>
+        </div>
+
+        <div class="tugu-actions">
+          <button id="tuguFireworksBtn" class="chip-mono tugu-act-btn" type="button">Kembang Api &#10024;</button>
+          <button id="tuguReplayBtn" class="chip-mono tugu-act-btn" type="button">&#8634; Awal</button>
+        </div>
       </div>
     </section>
   </main>

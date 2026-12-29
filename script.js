@@ -1,6 +1,6 @@
 /* =========================================================
    SCRIPT.JS — Kenangan 2026 & Selamat Tahun Baru 2027
-   7 Slide Terpisah (+ Passcode) + Vinyl Sync + Motion Graphic
+   8 Slide Terpisah (+ Passcode) + Tugu HNY Poster + Motion
    Semua data yang mudah diedit berada di blok CONFIG!
    ========================================================= */
 
@@ -20,13 +20,13 @@ const CONFIG = {
   // 3. SURAT PENUTUP TAHUN BARU 2027
   letterDate: "31 Desember 2026",
   letterSalutation: "Sayangku,",
-  letterSender: "Dari Aku",
+  letterSender: "Dari F ",
   letterMessage: [
     "Thank you ya Levani udah jadi the warmest part of my 2026.",
     "",
-    "Dari obrolan receh yang selalu nyambung, ketawa tiba-tiba di pinggir jalan, sampai malem-malem tenang waktu kita saling cerita — semuanya beneran punya tempat sendiri di hati.",
+    "Dari obrolan receh yang selalu nyambung, ketawa-ketawa disetiap perjalan, sampai malem-malem tenang waktu kita saling cerita — semuanya beneran punya tempat sendiri di hati.",
     "",
-    "Selamat Tahun Baru 2027. Semoga langkah kita tetap ringan, bisa terus saling jaga, dan punya lebih banyak cerita seru buat disimpen di roll film berikutnya.",
+    "Selamat Tahun Baru 2027 yawww. Semoga selalu melangkah kedepan, bisa terus saling jaga, dan yukk explore alam n lainya sama aku biar lebih banyak cerita seru buat disimpen di roll film berikutnya.",
     "",
     "I Love You, Levani."
     ].join("\n"),
@@ -75,10 +75,7 @@ const CONFIG = {
     { src: "assets/photos/20260925_220435987.jpg", caption: "Malam Hangat #1", date: "25 Sep 2026", story: "Di bawah lampu kota." },
     { src: "assets/photos/20260925_220608212.jpg", caption: "Senyum Favorit", date: "25 Sep 2026", story: "Malam yang hangat." },
     { src: "assets/photos/20260925_220614003.jpg", caption: "Satu Frame", date: "25 Sep 2026", story: "September berkesan." },
-    { src: "assets/photos/IMG-20261019-WA0031.jpg", caption: "Cerita Oktober", date: "19 Okt 2026", story: "Tersimpan rapi." },
     { src: "assets/photos/IMG-20261115-WA0002.jpg", caption: "Waktu Singkat", date: "15 Nov 2026", story: "Singkat tapi manis." },
-    { src: "assets/photos/IMG-20261122-WA0008.jpg", caption: "Akhir Pekan", date: "22 Nov 2026", story: "Weekend bersama." },
-    { src: "assets/photos/IMG-20261202-WA0005.jpg", caption: "Awal Desember", date: "2 Des 2026", story: "Pembuka Desember." },
     { src: "assets/photos/VID-20261220-WA0003_exported_16266.jpg", caption: "Cuplikan Favorit", date: "20 Des 2026", story: "Tangkap layar favorit." },
     { src: "assets/photos/raw-capture-01.jpg", caption: "Capture Spontan #1", date: "2026", story: "Tanpa rencana." },
     { src: "assets/photos/raw-capture-02.jpg", caption: "Capture Spontan #2", date: "2026", story: "Makin spontan makin lucu." },
@@ -100,8 +97,7 @@ const CONFIG = {
     { src: "assets/photos/IMG_1198.JPG", caption: "Frame Kenangan", date: "2026", story: "" },
     { src: "assets/photos/IMG_1199.JPG", caption: "Frame Kenangan", date: "2026", story: "" },
     { src: "assets/photos/IMG_1201.JPG", caption: "Frame Kenangan", date: "2026", story: "" },
-    { src: "assets/photos/IMG_1210.JPG", caption: "Frame Kenangan", date: "2026", story: "" },
-    { src: "assets/photos/IMG_9731.JPG", caption: "Frame Kenangan", date: "2026", story: "" }
+    { src: "assets/photos/IMG_1210.JPG", caption: "Frame Kenangan", date: "2026", story: "" }
   ]
 };
 
@@ -238,7 +234,7 @@ function spawnTapBloom(x, y) {
 // Percikan mini (bintang kecil / kelopak) di setiap tap kosong pada layar
 document.addEventListener("pointerdown", (e) => {
   if (reduceMotion) return;
-  if (e.target.closest("button") || e.target.closest("input") || e.target.closest(".film-frame") || e.target.closest(".receipt-row")) return;
+  if (e.target.closest("button") || e.target.closest("input") || e.target.closest(".film-frame") || e.target.closest(".receipt-row") || e.target.closest(".th-polaroid")) return;
   if (mainSlides[0].classList.contains("is-active") && !slidePasscode.classList.contains("is-active")) return; // ombak bunga punya tapBloom sendiri
   const mode = Math.random() < 0.5 ? "spark" : "petal";
   spawnBursts(e.clientX, e.clientY, mode, 7, fwPalette);
@@ -285,7 +281,7 @@ function drawFx() {
   requestAnimationFrame(drawFx);
 }
 
-// ---------- SLIDE DECK CONTROLLER (7 SLIDE TERPISAH) ----------
+// ---------- SLIDE DECK CONTROLLER (8 SLIDE TERPISAH) ----------
 const slidePasscode = document.getElementById("slidePasscode");
 const mainSlides = [
   document.getElementById("slideOpening"),     // 0: Ombak Bunga
@@ -294,7 +290,8 @@ const mainSlides = [
   document.getElementById("slidePerjalanan"),  // 3: Perjalanan Kita
   document.getElementById("slideFilmRoll"),    // 4: Roll Film 35mm
   document.getElementById("slideMusic"),       // 5: Favorit Musik (Vinyl)
-  document.getElementById("slideLetter")       // 6: Surat Tahun Baru 2027
+  document.getElementById("slideLetter"),      // 6: Surat Tahun Baru 2027
+  document.getElementById("slideTuguHNY")      // 7: Poster Happy New Year — Tugu Jogja
 ];
 const deckHeader = document.getElementById("deckHeader");
 const bottomNav = document.getElementById("bottomNav");
@@ -303,6 +300,7 @@ const slideCounter = document.getElementById("slideCounter");
 const prevSlideBtn = document.getElementById("prevSlideBtn");
 const nextSlideBtn = document.getElementById("nextSlideBtn");
 const dateDumpScene = document.getElementById("dateDumpScene");
+const tuguPosterStage = document.getElementById("tuguPosterStage");
 const sceneFlash = document.getElementById("sceneFlash");
 const slideProgressBar = document.querySelector("#slideProgress span");
 let curSlide = 0;
@@ -350,6 +348,7 @@ function goSlide(idx) {
   prevSlideBtn.disabled = curSlide === 0;
   nextSlideBtn.disabled = curSlide === mainSlides.length - 1;
   updateProgress(curSlide);
+  document.body.classList.toggle("is-tugu-active", curSlide === 7 && !slidePasscode.classList.contains("is-active"));
 
   if (curSlide === 1 && dateDumpScene) {
     dateDumpScene.classList.remove("is-entered");
@@ -357,6 +356,20 @@ function goSlide(idx) {
     setTimeout(() => dateDumpScene.classList.add("is-entered"), 160);
   } else if (dateDumpScene) {
     dateDumpScene.style.transform = "";
+  }
+
+  if (curSlide === 7 && tuguPosterStage) {
+    clearTuguFocus();
+    tuguPosterStage.classList.remove("is-entered", "has-interacted");
+    void tuguPosterStage.offsetWidth;
+    setTimeout(() => {
+      tuguPosterStage.classList.add("is-entered");
+      if (!reduceMotion) launchTuguPosterFireworks(3);
+    }, 120);
+  } else if (tuguPosterStage) {
+    clearTuguFocus();
+    tuguPosterStage.style.setProperty("--th-px", "0px");
+    tuguPosterStage.style.setProperty("--th-py", "0px");
   }
 }
 
@@ -389,6 +402,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (slidePasscode.classList.contains("is-active")) return;
+  if (e.key === "Escape" && curSlide === 7) { clearTuguFocus(); return; }
   const tag = e.target.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA") return;
   if (e.key === "ArrowRight") goSlide(curSlide + 1);
@@ -839,6 +853,157 @@ document.getElementById("celebrateBtn").addEventListener("click", () => {
 });
 document.getElementById("replayDeckBtn").addEventListener("click", () => goSlide(0));
 
+// ---------- SLIDE 8: POSTER HAPPY NEW YEAR — TUGU JOGJA ----------
+const thFocusDim = document.getElementById("thFocusDim");
+const thPolaroids = Array.from(document.querySelectorAll(".th-polaroid"));
+const tuguFwCanvas = document.getElementById("tuguFwCanvas");
+const tctx = tuguFwCanvas ? tuguFwCanvas.getContext("2d") : null;
+const thSparks = [];
+let thBurstTimer = null;
+
+function resizeTuguCanvas() {
+  if (!tuguFwCanvas || !tuguPosterStage) return;
+  const rect = tuguPosterStage.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    tuguFwCanvas.width = Math.round(rect.width);
+    tuguFwCanvas.height = Math.round(rect.height);
+  }
+}
+
+function spawnTuguBurst(rx, ry, count = 20) {
+  if (!tuguFwCanvas || reduceMotion) return;
+  resizeTuguCanvas();
+  const w = tuguFwCanvas.width;
+  const h = tuguFwCanvas.height;
+  if (!w || !h) return;
+  const cx = w * rx;
+  const cy = h * ry;
+  const n = window.innerWidth < 640 ? Math.min(count, 16) : count;
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+    const sp = Math.random() * 2.2 + 0.7;
+    thSparks.push({
+      x: cx,
+      y: cy,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      r: Math.random() * 2 + 1,
+      alpha: 1,
+      decay: Math.random() * 0.016 + 0.012,
+      color: fwPalette[i % fwPalette.length]
+    });
+  }
+}
+
+function launchTuguPosterFireworks(salvos = 2) {
+  for (let s = 0; s < salvos; s++) {
+    setTimeout(() => {
+      spawnTuguBurst(0.18 + Math.random() * 0.64, 0.1 + Math.random() * 0.28, 22);
+    }, s * 340);
+  }
+}
+
+function drawTuguFireworks() {
+  if (tctx && tuguFwCanvas && !reduceMotion) {
+    if (curSlide === 7) {
+      tctx.clearRect(0, 0, tuguFwCanvas.width, tuguFwCanvas.height);
+      for (let i = thSparks.length - 1; i >= 0; i--) {
+        const p = thSparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.032;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          thSparks.splice(i, 1);
+          continue;
+        }
+        tctx.save();
+        tctx.globalAlpha = p.alpha;
+        tctx.fillStyle = p.color;
+        tctx.beginPath();
+        tctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        tctx.fill();
+        tctx.restore();
+      }
+    } else if (thSparks.length) {
+      thSparks.length = 0;
+      tctx.clearRect(0, 0, tuguFwCanvas.width, tuguFwCanvas.height);
+    }
+  }
+  requestAnimationFrame(drawTuguFireworks);
+}
+
+function clearTuguFocus() {
+  thPolaroids.forEach((p) => {
+    p.classList.remove("is-focused");
+    p.style.setProperty("--fx", "0px");
+    p.style.setProperty("--fy", "0px");
+    p.style.setProperty("--fs", "1");
+  });
+  if (thFocusDim) thFocusDim.classList.remove("is-visible");
+}
+
+function focusTuguPolaroid(el) {
+  if (!tuguPosterStage) return;
+  tuguPosterStage.classList.add("has-interacted");
+  const already = el.classList.contains("is-focused");
+  clearTuguFocus();
+  if (already) return;
+  const sr = tuguPosterStage.getBoundingClientRect();
+  const er = el.getBoundingClientRect();
+  const dx = sr.left + sr.width / 2 - (er.left + er.width / 2);
+  const dy = sr.top + sr.height * 0.45 - (er.top + er.height / 2);
+  const scale = Math.min(3.0, (sr.width * 0.68) / Math.max(1, er.width), (sr.height * 0.56) / Math.max(1, er.height), 360 / Math.max(1, er.width));
+  el.style.setProperty("--fx", `${dx.toFixed(1)}px`);
+  el.style.setProperty("--fy", `${dy.toFixed(1)}px`);
+  el.style.setProperty("--fs", scale.toFixed(2));
+  el.classList.add("is-focused");
+  if (thFocusDim) thFocusDim.classList.add("is-visible");
+}
+
+thPolaroids.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    focusTuguPolaroid(btn);
+  });
+});
+
+if (thFocusDim) {
+  thFocusDim.addEventListener("click", clearTuguFocus);
+}
+
+if (tuguPosterStage && !reduceMotion) {
+  tuguPosterStage.addEventListener("pointermove", (e) => {
+    if (curSlide !== 7) return;
+    const r = tuguPosterStage.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    tuguPosterStage.style.setProperty("--th-px", `${(px * 10).toFixed(1)}px`);
+    tuguPosterStage.style.setProperty("--th-py", `${(py * 8).toFixed(1)}px`);
+  }, { passive: true });
+  tuguPosterStage.addEventListener("pointerleave", () => {
+    tuguPosterStage.style.setProperty("--th-px", "0px");
+    tuguPosterStage.style.setProperty("--th-py", "0px");
+  });
+}
+
+const tuguFireworksBtn = document.getElementById("tuguFireworksBtn");
+if (tuguFireworksBtn) {
+  tuguFireworksBtn.addEventListener("click", () => {
+    launchTuguPosterFireworks(4);
+    launchCinematicFireworks(3);
+  });
+}
+const tuguReplayBtn = document.getElementById("tuguReplayBtn");
+if (tuguReplayBtn) {
+  tuguReplayBtn.addEventListener("click", () => goSlide(0));
+}
+
+window.addEventListener("resize", () => {
+  clearTuguFocus();
+  resizeTuguCanvas();
+});
+
 // ---------- INIT ----------
 document.addEventListener("DOMContentLoaded", () => {
   renderDots();
@@ -849,6 +1014,15 @@ document.addEventListener("DOMContentLoaded", () => {
   syncAudioUI(false);
   drawAmbient();
   drawFx();
+  resizeTuguCanvas();
+  drawTuguFireworks();
+  if (!reduceMotion) {
+    thBurstTimer = setInterval(() => {
+      if (curSlide === 7 && !slidePasscode.classList.contains("is-active")) {
+        spawnTuguBurst(0.16 + Math.random() * 0.68, 0.1 + Math.random() * 0.28, 16);
+      }
+    }, 2600);
+  }
   updateTimer();
   setInterval(updateTimer, 1000);
   stepFilm();
